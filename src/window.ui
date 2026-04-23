@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="FootbalDataViewerWindow" parent="AdwApplicationWindow">
+    <property name="title" translatable="yes">Footbal-data-viewer</property>
+    <property name="default-width">800</property>
+    <property name="default-height">600</property>
+    <property name="content">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar" id="header_bar">
+            <property name="title-widget">
+              <object class="AdwWindowTitle" id="window_title">
+                <property name="title" translatable="yes">Teams</property>
+                <property name="subtitle" translatable="yes">Loading from database...</property>
+              </object>
+            </property>
+            <child type="end">
+              <object class="GtkButton" id="refresh_button">
+                <!--<property name="primary">False</property>-->
+                <property name="icon-name">view-refresh-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Reload teams from DB</property>
+                <!--<property name="action">app.reload_data</property>-->
+              </object>
+              <object class="GtkMenuButton" id="main_menu_button">
+                <property name="primary">True</property>
+                <property name="icon-name">open-menu-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Main Menu</property>
+                <property name="menu-model">primary_menu</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <property name="content">
+          <object class="AdwNavigationSplitView" id="split_view">
+            <property name="sidebar">
+              <object class="AdwNavigationPage">
+                <property name="title" translatable="yes">Sidebar</property>
+                <property name="child">
+                  <object class="AdwToolbarView">
+                    <child type="top">
+                      <object class="AdwHeaderBar"/>
+                    </child>
+                    <property name="content">
+                      <object class="AdwSidebar" id="sidebar">
+                        <!-- Calls adw_navigation_split_view_set_show_content (split_view, TRUE); -->
+                        <signal name="activated" handler="sidebar_activated_cb" swapped="yes"/>
+                        <!-- ... -->
+                        <child>
+                          <object class="AdwSidebarSection">
+                            <child>
+                              <object class="AdwSidebarItem" id="fixtures_action">
+                                <property name="title" translatable="yes">Fixtures</property>
+                                <property name="icon-name">document-open-recent-symbolic</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwSidebarItem" id="teams_action">
+                                <property name="title" translatable="yes">Teams</property>
+                                <property name="icon-name">starred-symbolic</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwSidebarItem" id="players_action">
+                                <property name="title" translatable="yes">Players</property>
+                                <property name="icon-name">starred-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSidebarSection">
+                            <child>
+                              <object class="AdwSidebarItem" id="statistics_action">
+                                <property name="title" translatable="yes">Statistics</property>
+                                <property name="icon-name">starred-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </property>
+            <property name="content">
+              <object class="AdwNavigationPage" id="content_page">
+                <property name="title" translatable="yes">Teams</property>
+                <property name="child">
+                  <object class="GtkBox" id="content_panel">
+                    <property name="orientation">vertical</property>
+                    <property name="vexpand">true</property>
+                    <property name="hexpand">true</property>
+                    <child>
+                      <object class="AdwViewStack" id="content_stack">
+                        <property name="vexpand">true</property>
+                        <property name="hexpand">true</property>
+                        <child>
+                          <object class="AdwViewStackPage">
+                            <property name="name">fixtures</property>
+                            <property name="title" translatable="yes">Fixtures</property>
+                            <property name="child">
+                              <object class="AdwNavigationView" id="fixtures_nav_view">
+                                <child>
+                                  <object class="AdwNavigationPage" id="fixtures_list_page">
+                                    <property name="title" translatable="yes">Fixtures</property>
+                                    <property name="tag">fixtures-list</property>
+                                    <property name="child">
+                                      <object class="GtkBox" id="fixtures_page">
+                                        <property name="orientation">vertical</property>
+                                        <property name="vexpand">true</property>
+                                        <property name="hexpand">true</property>
+                                        <child>
+                                          <object class="GtkCenterBox">
+                                            <property name="margin-top">10</property>
+                                            <property name="margin-bottom">6</property>
+                                            <property name="margin-start">12</property>
+                                            <property name="margin-end">12</property>
+                                            <child type="start">
+                                              <object class="GtkButton" id="round_prev_button">
+                                                <property name="icon-name">go-previous-symbolic</property>
+                                                <property name="tooltip-text" translatable="yes">Previous round</property>
+                                                <style>
+                                                  <class name="circular" />
+                                                </style>
+                                              </object>
+                                            </child>
+                                            <child type="center">
+                                              <object class="GtkMenuButton" id="round_menu_button">
+                                                <property name="label">–</property>
+                                                <property name="has-frame">false</property>
+                                                <style>
+                                                  <class name="title-2" />
+                                                </style>
+                                              </object>
+                                            </child>
+                                            <child type="end">
+                                              <object class="GtkButton" id="round_next_button">
+                                                <property name="icon-name">go-next-symbolic</property>
+                                                <property name="tooltip-text" translatable="yes">Next round</property>
+                                                <style>
+                                                  <class name="circular" />
+                                                </style>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkScrolledWindow" id="fixtures_page_scroller">
+                                            <property name="hscrollbar-policy">never</property>
+                                            <property name="vscrollbar-policy">automatic</property>
+                                            <property name="vexpand">true</property>
+                                            <property name="hexpand">true</property>
+                                            <property name="child">
+                                              <object class="AdwClamp" id="fixtures_clamp">
+                                                <property name="maximum-size">720</property>
+                                                <property name="tightening-threshold">480</property>
+                                                <property name="vexpand">true</property>
+                                                <property name="hexpand">true</property>
+                                                <property name="margin-top">12</property>
+                                                <property name="margin-bottom">12</property>
+                                                <property name="child">
+                                                  <object class="GtkListBox" id="fixtures_list">
+                                                    <property name="selection-mode">none</property>
+                                                    <property name="valign">start</property>
+                                                    <property name="margin-top">2</property>
+                                                    <property name="margin-bottom">2</property>
+                                                    <property name="margin-start">2</property>
+                                                    <property name="margin-end">2</property>
+                                                    <style>
+                                                      <class name="boxed-list" />
+                                                    </style>
+                                                  </object>
+                                                </property>
+                                              </object>
+                                            </property>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwNavigationPage" id="fixture_detail_page">
+                                    <property name="title" translatable="yes">Match</property>
+                                    <property name="tag">fixture-detail</property>
+                                    <property name="child">
+                                      <object class="AdwToolbarView">
+                                        <child type="top">
+                                          <object class="AdwHeaderBar">
+                                            <property name="show-start-title-buttons">false</property>
+                                            <property name="show-end-title-buttons">false</property>
+                                          </object>
+                                        </child>
+                                        <property name="content">
+                                          <object class="GtkScrolledWindow">
+                                            <property name="hscrollbar-policy">never</property>
+                                            <property name="vscrollbar-policy">automatic</property>
+                                            <property name="vexpand">true</property>
+                                            <property name="hexpand">true</property>
+                                            <property name="child">
+                                              <object class="AdwClamp">
+                                                <property name="maximum-size">680</property>
+                                                <property name="tightening-threshold">480</property>
+                                                <property name="child">
+                                                  <object class="GtkBox">
+                                                    <property name="orientation">vertical</property>
+                                                    <property name="spacing">16</property>
+                                                    <property name="margin-top">18</property>
+                                                    <property name="margin-bottom">18</property>
+                                                    <property name="margin-start">12</property>
+                                                    <property name="margin-end">12</property>
+                                                    <child>
+                                                      <object class="GtkBox">
+                                                        <property name="orientation">horizontal</property>
+                                                        <property name="spacing">8</property>
+                                                        <property name="halign">fill</property>
+                                                        <child>
+                                                          <object class="GtkBox">
+                                                            <property name="orientation">horizontal</property>
+                                                            <property name="spacing">8</property>
+                                                            <property name="hexpand">true</property>
+                                                            <property name="halign">end</property>
+                                                            <child>
+                                                              <object class="GtkLabel" id="fixture_detail_home_name">
+                                                                <property name="xalign">1.0</property>
+                                                                <property name="wrap">true</property>
+                                                                <property name="justify">right</property>
+                                                                <style>
+                                                                  <class name="title-2" />
+                                                                </style>
+                                                              </object>
+                                                            </child>
+                                                            <child>
+                                                              <object class="GtkImage" id="fixture_detail_home_logo">
+                                                                <property name="pixel-size">48</property>
+                                                                <property name="icon-name">action-unavailable-symbolic</property>
+                                                              </object>
+                                                            </child>
+                                                          </object>
+                                                        </child>
+                                                        <child>
+                                                          <object class="GtkLabel" id="fixture_detail_score">
+                                                            <property name="width-chars">7</property>
+                                                            <property name="xalign">0.5</property>
+                                                            <style>
+                                                              <class name="title-1" />
+                                                            </style>
+                                                          </object>
+                                                        </child>
+                                                        <child>
+                                                          <object class="GtkBox">
+                                                            <property name="orientation">horizontal</property>
+                                                            <property name="spacing">8</property>
+                                                            <property name="hexpand">true</property>
+                                                            <property name="halign">start</property>
+                                                            <child>
+                                                              <object class="GtkImage" id="fixture_detail_away_logo">
+                                                                <property name="pixel-size">48</property>
+                                                                <property name="icon-name">action-unavailable-symbolic</property>
+                                                              </object>
+                                                            </child>
+                                                            <child>
+                                                              <object class="GtkLabel" id="fixture_detail_away_name">
+                                                                <property name="xalign">0.0</property>
+                                                                <property name="wrap">true</property>
+                                                                <style>
+                                                                  <class name="title-2" />
+                                                                </style>
+                                                              </object>
+                                                            </child>
+                                                          </object>
+                                                        </child>
+                                                      </object>
+                                                    </child>
+                                                    <child>
+                                                      <object class="GtkLabel" id="fixture_detail_info">
+                                                        <property name="xalign">0.5</property>
+                                                        <style>
+                                                          <class name="dim-label" />
+                                                        </style>
+                                                      </object>
+                                                    </child>
+                                                    <child>
+                                                      <object class="GtkBox" id="fixture_detail_events_box">
+                                                        <property name="orientation">vertical</property>
+                                                        <property name="spacing">6</property>
+                                                        <property name="hexpand">true</property>
+                                                      </object>
+                                                    </child>
+                                                  </object>
+                                                </property>
+                                              </object>
+                                            </property>
+                                          </object>
+                                        </property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwViewStackPage">
+                            <property name="name">teams</property>
+                            <property name="title" translatable="yes">Teams</property>
+                            <property name="child">
+                              <object class="AdwNavigationView" id="teams_nav_view">
+                                <child>
+                                  <object class="AdwNavigationPage" id="teams_list_page">
+                                    <property name="title" translatable="yes">Teams</property>
+                                    <property name="tag">teams-list</property>
+                                    <property name="child">
+                                      <object class="GtkScrolledWindow" id="teams_page_scroller">
+                                        <property name="hscrollbar-policy">never</property>
+                                        <property name="vscrollbar-policy">automatic</property>
+                                        <property name="vexpand">true</property>
+                                        <property name="hexpand">true</property>
+                                        <property name="child">
+                                          <object class="GtkBox" id="teams_clamp">
+                                            <property name="orientation">vertical</property>
+                                            <property name="vexpand">true</property>
+                                            <property name="hexpand">true</property>
+                                            <property name="margin-top">12</property>
+                                            <property name="margin-bottom">12</property>
+                                            <property name="layout-manager">
+                                              <object class="AdwClampLayout">
+                                                <property name="maximum-size">480</property>
+                                                <property name="tightening-threshold">320</property>
+                                              </object>
+                                            </property>
+                                            <child>
+                                              <object class="GtkListBox" id="teams_list">
+                                                <property name="selection-mode">none</property>
+                                                <property name="valign">start</property>
+                                                <property name="margin-top">2</property>
+                                                <property name="margin-bottom">2</property>
+                                                <property name="margin-start">2</property>
+                                                <property name="margin-end">2</property>
+                                                <style>
+                                                  <class name="boxed-list" />
+                                                </style>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwNavigationPage" id="team_detail_page">
+                                    <property name="title" translatable="yes">Team</property>
+                                    <property name="tag">team-detail</property>
+                                    <property name="child">
+                                      <object class="AdwToolbarView">
+                                        <child type="top">
+                                          <object class="AdwHeaderBar">
+                                            <property name="show-start-title-buttons">false</property>
+                                            <property name="show-end-title-buttons">false</property>
+                                          </object>
+                                        </child>
+                                        <property name="content">
+                                          <object class="GtkScrolledWindow">
+                                            <property name="hscrollbar-policy">never</property>
+                                            <property name="vscrollbar-policy">automatic</property>
+                                            <property name="vexpand">true</property>
+                                            <property name="hexpand">true</property>
+                                            <property name="child">
+                                              <object class="AdwClamp">
+                                                <property name="maximum-size">600</property>
+                                                <property name="tightening-threshold">400</property>
+                                                <property name="child">
+                                                  <object class="GtkBox">
+                                                    <property name="orientation">vertical</property>
+                                                    <property name="spacing">18</property>
+                                                    <property name="margin-top">18</property>
+                                                    <property name="margin-bottom">18</property>
+                                                    <property name="margin-start">12</property>
+                                                    <property name="margin-end">12</property>
+                                                    <child>
+                                                      <object class="GtkBox">
+                                                        <property name="orientation">horizontal</property>
+                                                        <property name="spacing">16</property>
+                                                        <property name="halign">center</property>
+                                                        <property name="valign">center</property>
+                                                        <child>
+                                                          <object class="GtkImage" id="team_detail_logo">
+                                                            <property name="pixel-size">64</property>
+                                                            <property name="icon-name">action-unavailable-symbolic</property>
+                                                          </object>
+                                                        </child>
+                                                        <child>
+                                                          <object class="GtkLabel" id="team_detail_name">
+                                                            <property name="xalign">0.0</property>
+                                                            <property name="wrap">true</property>
+                                                            <style>
+                                                              <class name="title-1"/>
+                                                            </style>
+                                                          </object>
+                                                        </child>
+                                                      </object>
+                                                    </child>
+                                                    <child>
+                                                      <object class="GtkLabel">
+                                                        <property name="label" translatable="yes">Current Form</property>
+                                                        <property name="halign">center</property>
+                                                        <style>
+                                                          <class name="heading"/>
+                                                        </style>
+                                                      </object>
+                                                    </child>
+                                                    <child>
+                                                      <object class="GtkBox" id="team_detail_form_box">
+                                                        <property name="orientation">horizontal</property>
+                                                      </object>
+                                                    </child>
+                                                    <child>
+                                                      <object class="GtkLabel">
+                                                        <property name="label" translatable="yes">Recent Matches</property>
+                                                        <property name="halign">center</property>
+                                                        <style>
+                                                          <class name="heading"/>
+                                                        </style>
+                                                      </object>
+                                                    </child>
+                                                    <child>
+                                                      <object class="GtkListBox" id="team_recent_matches_list">
+                                                        <property name="selection-mode">none</property>
+                                                        <style>
+                                                          <class name="boxed-list"/>
+                                                        </style>
+                                                      </object>
+                                                    </child>
+                                                    <child>
+                                                      <object class="GtkLabel">
+                                                        <property name="label" translatable="yes">Upcoming Matches</property>
+                                                        <property name="halign">center</property>
+                                                        <style>
+                                                          <class name="heading"/>
+                                                        </style>
+                                                      </object>
+                                                    </child>
+                                                    <child>
+                                                      <object class="GtkListBox" id="team_upcoming_matches_list">
+                                                        <property name="selection-mode">none</property>
+                                                        <style>
+                                                          <class name="boxed-list"/>
+                                                        </style>
+                                                      </object>
+                                                    </child>
+                                                  </object>
+                                                </property>
+                                              </object>
+                                            </property>
+                                          </object>
+                                        </property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwViewStackPage">
+                            <property name="name">players</property>
+                            <property name="title" translatable="yes">Players</property>
+                            <property name="child">
+                              <object class="AdwNavigationView" id="players_nav_view">
+                                <child>
+                                  <object class="AdwNavigationPage" id="players_list_page">
+                                    <property name="title" translatable="yes">Players</property>
+                                    <property name="tag">players-list</property>
+                                    <property name="child">
+                                      <object class="GtkScrolledWindow" id="players_page_scroller">
+                                        <property name="hscrollbar-policy">never</property>
+                                        <property name="vscrollbar-policy">automatic</property>
+                                        <property name="vexpand">true</property>
+                                        <property name="hexpand">true</property>
+                                        <property name="child">
+                                          <object class="AdwClamp" id="players_clamp">
+                                            <property name="maximum-size">480</property>
+                                            <property name="tightening-threshold">320</property>
+                                            <property name="vexpand">true</property>
+                                            <property name="hexpand">true</property>
+                                            <property name="margin-top">12</property>
+                                            <property name="margin-bottom">12</property>
+                                            <property name="child">
+                                              <object class="GtkBox">
+                                                <property name="orientation">vertical</property>
+                                                <property name="vexpand">false</property>
+                                                <property name="hexpand">true</property>
+                                                <child>
+                                                  <object class="GtkListBox" id="players_search_list">
+                                                    <property name="selection-mode">none</property>
+                                                    <property name="valign">start</property>
+                                                    <property name="margin-top">2</property>
+                                                    <property name="margin-bottom">8</property>
+                                                    <property name="margin-start">2</property>
+                                                    <property name="margin-end">2</property>
+                                                    <style>
+                                                      <class name="boxed-list" />
+                                                    </style>
+                                                    <child>
+                                                      <object class="AdwEntryRow" id="players_search_row">
+                                                        <property name="title" translatable="yes">Search players by name or team (press ENTER)</property>
+                                                        <property name="tooltip-text" translatable="yes">Type player or team name, then press Enter</property>
+                                                        <property name="show-apply-button">false</property>
+                                                        <property name="input-purpose">free-form</property>
+                                                        <property name="valign">start</property>
+                                                        <property name="vexpand">false</property>
+                                                      </object>
+                                                    </child>
+                                                  </object>
+                                                </child>
+                                                <child>
+                                                  <object class="GtkListBox" id="players_list">
+                                                    <property name="selection-mode">none</property>
+                                                    <property name="valign">start</property>
+                                                    <property name="margin-top">2</property>
+                                                    <property name="margin-bottom">2</property>
+                                                    <property name="margin-start">2</property>
+                                                    <property name="margin-end">2</property>
+                                                    <style>
+                                                      <class name="boxed-list" />
+                                                    </style>
+                                                  </object>
+                                                </child>
+                                              </object>
+                                            </property>
+                                          </object>
+                                        </property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwNavigationPage" id="player_detail_page">
+                                    <property name="title" translatable="yes">Player</property>
+                                    <property name="tag">player-detail</property>
+                                    <property name="child">
+                                      <object class="AdwToolbarView">
+                                        <child type="top">
+                                          <object class="AdwHeaderBar">
+                                            <property name="show-start-title-buttons">false</property>
+                                            <property name="show-end-title-buttons">false</property>
+                                          </object>
+                                        </child>
+                                        <property name="content">
+                                          <object class="GtkScrolledWindow">
+                                            <property name="hscrollbar-policy">never</property>
+                                            <property name="vscrollbar-policy">automatic</property>
+                                            <property name="vexpand">true</property>
+                                            <property name="hexpand">true</property>
+                                            <property name="child">
+                                              <object class="AdwClamp">
+                                                <property name="maximum-size">600</property>
+                                                <property name="tightening-threshold">400</property>
+                                                <property name="child">
+                                                  <object class="GtkBox">
+                                                    <property name="orientation">vertical</property>
+                                                    <property name="spacing">18</property>
+                                                    <property name="margin-top">18</property>
+                                                    <property name="margin-bottom">18</property>
+                                                    <property name="margin-start">12</property>
+                                                    <property name="margin-end">12</property>
+                                                    <child>
+                                                      <object class="GtkBox">
+                                                        <property name="orientation">horizontal</property>
+                                                        <property name="spacing">16</property>
+                                                        <child>
+                                                          <object class="AdwAvatar" id="player_detail_avatar">
+                                                            <property name="size">72</property>
+                                                            <property name="text">?</property>
+                                                            <property name="show-initials">true</property>
+                                                          </object>
+                                                        </child>
+                                                        <child>
+                                                          <object class="GtkBox">
+                                                            <property name="orientation">vertical</property>
+                                                            <property name="valign">center</property>
+                                                            <property name="spacing">2</property>
+                                                            <property name="hexpand">true</property>
+                                                            <child>
+                                                              <object class="GtkLabel" id="player_detail_name">
+                                                                <property name="xalign">0.0</property>
+                                                                <property name="wrap">true</property>
+                                                                <style>
+                                                                  <class name="title-1" />
+                                                                </style>
+                                                              </object>
+                                                            </child>
+                                                            <child>
+                                                              <object class="GtkLabel" id="player_detail_position">
+                                                                <property name="xalign">0.0</property>
+                                                                <style>
+                                                                  <class name="dim-label" />
+                                                                </style>
+                                                              </object>
+                                                            </child>
+                                                          </object>
+                                                        </child>
+                                                      </object>
+                                                    </child>
+                                                    <child>
+                                                      <object class="AdwPreferencesGroup">
+                                                        <property name="title" translatable="yes">Personal Information</property>
+                                                        <child>
+                                                          <object class="AdwActionRow" id="player_detail_birthdate_row">
+                                                            <property name="title" translatable="yes">Date of Birth</property>
+                                                          </object>
+                                                        </child>
+                                                        <child>
+                                                          <object class="AdwActionRow" id="player_detail_team_row">
+                                                            <property name="title" translatable="yes">Current Club</property>
+                                                            <property name="activatable">true</property>
+                                                          </object>
+                                                        </child>
+                                                      </object>
+                                                    </child>
+                                                    <child>
+                                                      <object class="AdwPreferencesGroup">
+                                                        <property name="title" translatable="yes">Season Statistics</property>
+                                                        <child>
+                                                          <object class="AdwActionRow" id="player_detail_matches_row">
+                                                            <property name="title" translatable="yes">Matches Played</property>
+                                                          </object>
+                                                        </child>
+                                                        <child>
+                                                          <object class="AdwActionRow" id="player_detail_minutes_row">
+                                                            <property name="title" translatable="yes">Minutes Played</property>
+                                                          </object>
+                                                        </child>
+                                                        <child>
+                                                          <object class="AdwActionRow" id="player_detail_goals_row">
+                                                            <property name="title" translatable="yes">Goals</property>
+                                                          </object>
+                                                        </child>
+                                                        <child>
+                                                          <object class="AdwActionRow" id="player_detail_assists_row">
+                                                            <property name="title" translatable="yes">Assists</property>
+                                                          </object>
+                                                        </child>
+                                                        <child>
+                                                          <object class="AdwActionRow" id="player_detail_own_goals_row">
+                                                            <property name="title" translatable="yes">Own Goals</property>
+                                                          </object>
+                                                        </child>
+                                                        <child>
+                                                          <object class="AdwActionRow" id="player_detail_yellow_cards_row">
+                                                            <property name="title" translatable="yes">Yellow Cards</property>
+                                                          </object>
+                                                        </child>
+                                                        <child>
+                                                          <object class="AdwActionRow" id="player_detail_red_cards_row">
+                                                            <property name="title" translatable="yes">Red Cards</property>
+                                                          </object>
+                                                        </child>
+                                                      </object>
+                                                    </child>
+                                                  </object>
+                                                </property>
+                                              </object>
+                                            </property>
+                                          </object>
+                                        </property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwViewStackPage">
+                            <property name="name">statistics</property>
+                            <property name="title" translatable="yes">Statistics</property>
+                            <property name="child">
+                              <object class="GtkLabel" id="statistics_placeholder">
+                                <property name="label" translatable="yes">Statistics coming soon</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </property>
+      </object>
+    </property>
+    <child>
+      <object class="AdwBreakpoint">
+        <condition>max-width: 400sp</condition>
+        <setter object="split_view" property="collapsed">True</setter>
+        <setter object="sidebar" property="mode">page</setter>
+      </object>
+    </child>
+  </template>
+  <menu id="primary_menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Preferences</attribute>
+        <attribute name="action">app.preferences</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Keyboard Shortcuts</attribute>
+        <attribute name="action">win.show-help-overlay</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_About Footbal-data-viewer</attribute>
+        <attribute name="action">app.about</attribute>
+      </item>
+    </section>
+  </menu>
+
+</interface>

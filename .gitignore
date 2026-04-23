@@ -1,0 +1,12 @@
+data/chanceliga.sqlite
+target
+build/
+builddir/
+build-flatpak/
+build-flatpak-offline/
+repo-offline/
+.flatpak-builder/
+build_errors.txt
+*.log
+*.tmp
+vendor

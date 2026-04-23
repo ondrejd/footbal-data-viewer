@@ -1,0 +1,148 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Flatpak: Build (install)",
+      "type": "shell",
+      "command": "flatpak-builder",
+      "args": [
+        "--user",
+        "--install",
+        "--force-clean",
+        "build-flatpak",
+        "io.github.ondrejd.FootbalDataViewer.json"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Flatpak: Build (fast, no runtime update)",
+      "type": "shell",
+      "command": "flatpak-builder",
+      "args": [
+        "--user",
+        "--install",
+        "--force-clean",
+        "--disable-updates",
+        "build-flatpak",
+        "io.github.ondrejd.FootbalDataViewer.json"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Flatpak: Build (clean install)",
+      "type": "shell",
+      "command": "flatpak-builder",
+      "args": [
+        "--user",
+        "--install",
+        "--force-clean",
+        "build-flatpak",
+        "io.github.ondrejd.FootbalDataViewer.json"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Flatpak: Build (offline, no install)",
+      "type": "shell",
+      "command": "flatpak-builder",
+      "args": [
+        "--force-clean",
+        "--disable-download",
+        "--disable-updates",
+        "--repo=repo-offline",
+        "build-flatpak-offline",
+        "io.github.ondrejd.FootbalDataViewer.json"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Flatpak: Run (from offline build dir)",
+      "type": "shell",
+      "command": "flatpak-builder",
+      "args": [
+        "--run",
+        "build-flatpak-offline",
+        "io.github.ondrejd.FootbalDataViewer.json",
+        "footbal-data-viewer"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Flatpak: Run app",
+      "type": "shell",
+      "command": "flatpak",
+      "args": [
+        "run",
+        "io.github.ondrejd.FootbalDataViewer"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Flatpak: Build + Run",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Flatpak: Build (install)",
+        "Flatpak: Run app"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Flatpak: Build + Run (offline)",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Flatpak: Build (offline, no install)",
+        "Flatpak: Run (from offline build dir)"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

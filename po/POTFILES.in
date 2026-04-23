@@ -1,0 +1,6 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+data/io.github.ondrejd.FootbalDataViewer.desktop.in
+data/io.github.ondrejd.FootbalDataViewer.metainfo.xml.in
+data/io.github.ondrejd.FootbalDataViewer.gschema.xml
+src/window.ui

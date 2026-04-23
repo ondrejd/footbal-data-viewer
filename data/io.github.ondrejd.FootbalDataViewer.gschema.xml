@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="footbal-data-viewer">
+	<schema id="io.github.ondrejd.FootbalDataViewer" path="/io/github/ondrejd/FootbalDataViewer/">
+	</schema>
+</schemalist>

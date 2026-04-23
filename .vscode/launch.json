@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Flatpak: Build + Run",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "flatpak run io.github.ondrejd.FootbalDataViewer",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Flatpak: Build (clean install)"
+    },
+    {
+      "name": "Flatpak: Build + Run (offline)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "flatpak-builder --run build-flatpak-offline io.github.ondrejd.FootbalDataViewer.json footbal-data-viewer",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Flatpak: Build (offline, no install)"
+    },
+    {
+      "name": "Flatpak: Run (no build)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "flatpak run io.github.ondrejd.FootbalDataViewer",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

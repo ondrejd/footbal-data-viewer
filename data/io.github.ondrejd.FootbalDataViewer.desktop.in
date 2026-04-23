@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=footbal-data-viewer
+Exec=footbal-data-viewer
+Icon=io.github.ondrejd.FootbalDataViewer
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=GTK;
+StartupNotify=true
+DBusActivatable=true

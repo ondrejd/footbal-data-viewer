@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=io.github.ondrejd.FootbalDataViewer
+Exec=@bindir@/footbal-data-viewer --gapplication-service
